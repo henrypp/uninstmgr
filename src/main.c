@@ -729,6 +729,8 @@ VOID _app_window_resize (
 
 		EndDeferWindowPos (hdefer);
 	}
+
+	_app_resizecolumns (hwnd);
 }
 
 VOID _app_toolbar_init (
@@ -863,7 +865,6 @@ VOID _app_initialize (
 	PR_STRING path;
 	HICON hicon;
 	LONG dpi_value, icon_size;
-	NTSTATUS status;
 
 	_r_app_sethwnd (hwnd); // HACK!!!
 
@@ -883,9 +884,9 @@ VOID _app_initialize (
 	_r_listview_setimagelist (hwnd, IDC_LISTVIEW, config.himg_listview);
 
 	// initialize icon
-	status = _r_path_search (&path, NULL, &msiexec_sr, NULL);
+	path = _r_path_search (NULL, &msiexec_sr, NULL);
 
-	if (NT_SUCCESS (status))
+	if (path)
 	{
 		_r_path_geticon (&path->sr, &hicon, NULL);
 
